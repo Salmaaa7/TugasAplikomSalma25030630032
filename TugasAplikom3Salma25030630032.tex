@@ -1,0 +1,4814 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{PENYELESAIAN MASALAH-MASALAH ALJABAR (OPERASI BENTUK ALJABAR)}
+\begin{eulercomment}
+Nama : Salma Fitri Bakhitoh
+
+NIM : 25030630032
+
+\end{eulercomment}
+\eulersubheading{PENDAHULUAN }
+\begin{eulercomment}
+Aljabar merupakan salah satu cabang matematika yang mempelajari
+bilangan, simbol, variabel, dan hubungan di antara semuanya. Dalam
+aljabar, huruf digunakan untuk mewakili bilangan yang belum diketahui
+atau bilangan yang dapat berubah. Penggunaan simbol membuat suatu
+hubungan matematika dapat dinyatakan secara umum dan dapat diterapkan
+pada banyak keadaan.
+
+Operasi bentuk aljabar meliputi penjumlahan, pengurangan, perkalian,
+pembagian, perpangkatan, penyederhanaan, dan pemfaktoran. Setiap
+operasi memiliki aturan yang perlu dipahami agar hasil perhitungan
+benar. Kesalahan dalam mengelompokkan suku sejenis, menerapkan sifat
+distributif, atau menggunakan aturan tanda dapat menyebabkan hasil
+yang keliru.
+
+Euler Math Toolbox (EMT) dapat membantu menyelesaikan berbagai
+persoalan aljabar melalui kemampuan komputasi simbolik yang
+terintegrasi dengan Maxima. Perintah simbolik memungkinkan pengguna
+mengembangkan, menyederhanakan, memfaktorkan, dan menyelesaikan
+ekspresi atau persamaan. Dalam rangkuman ini, setiap konsep disertai
+contoh soal, langkah penyelesaian, perintah EMT, serta penjelasan
+hasil.
+
+Tujuan penggunaan EMT bukan sekadar memperoleh jawaban secara cepat.
+Pengguna tetap perlu memahami konsep dan langkah aljabarnya. Oleh
+karena itu, hasil yang ditampilkan EMT dibandingkan dengan aturan
+matematika yang mendasarinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>1+1
+\end{eulerprompt}
+\begin{euleroutput}
+  2
+\end{euleroutput}
+\eulersubheading{1. PENGERTIAN BENTUK ALJABAR }
+\begin{eulercomment}
+Bentuk aljabar adalah bentuk matematika yang memuat konstanta,
+variabel, koefisien, dan operasi aljabar. Variabel adalah lambang yang
+mewakili suatu bilangan, biasanya ditulis menggunakan huruf seperti x,
+y, a, atau b. Konstanta adalah bilangan tetap yang tidak memuat
+variabel. Koefisien adalah bilangan yang mengalikan variabel.
+
+Sebagai contoh, pada bentuk 5x + 7, bilangan 5 merupakan koefisien
+dari x, x merupakan variabel, dan 7 merupakan konstanta. Bentuk
+aljabar dapat terdiri atas satu suku atau beberapa suku. Suku-suku
+dipisahkan oleh tanda tambah atau kurang.
+
+Dalam EMT, bentuk aljabar yang memuat variabel dapat diolah secara
+simbolik dengan mengawali perintah Maxima menggunakan tanda ::.
+Perintah expand digunakan untuk mengembangkan bentuk perkalian,
+sedangkan factor digunakan untuk memfaktorkan bentuk aljabar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(5*x+7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 x + 7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(5*x+7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 x + 7
+  
+\end{euleroutput}
+\eulersubheading{2. UNSUR-UNSUR BENTUK ALJABAR }
+\begin{eulercomment}
+Unsur pertama adalah variabel, yaitu simbol yang nilainya dapat
+berubah. Unsur kedua adalah koefisien, yaitu faktor bilangan pada
+suatu suku yang memuat variabel. Unsur ketiga adalah konstanta, yaitu
+suku yang nilainya tetap. Unsur keempat adalah suku, yaitu bagian
+bentuk aljabar yang dipisahkan oleh operasi penjumlahan atau
+pengurangan.
+
+Pada bentuk 4x\textasciicircum{}2 - 3x + 9 terdapat tiga suku, yaitu 4x\textasciicircum{}2, -3x, dan 9.
+Koefisien dari x\textasciicircum{}2 adalah 4, koefisien dari x adalah -3, dan konstanta
+adalah 9. Pangkat tertinggi variabel x adalah 2, sehingga bentuk
+tersebut merupakan polinom berderajat dua.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(4*x^2-3*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              4 x  - 3 x + 9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: coeff(4*x^2-3*x+9,x,2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: coeff(4*x^2-3*x+9,x,1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   - 3
+  
+\end{euleroutput}
+\eulersubheading{3. SUKU SEJENIS DAN SUKU TIDAK SEJENIS }
+\begin{eulercomment}
+Suku sejenis adalah suku-suku yang memiliki variabel dan pangkat
+variabel yang sama. Koefisiennya boleh berbeda. Contohnya 3x dan 7x
+merupakan suku sejenis, begitu pula 2a\textasciicircum{}2 dan -5a\textasciicircum{}2. Suku 3x dan 3x\textasciicircum{}2
+bukan suku sejenis karena pangkat variabelnya berbeda.
+
+Suku sejenis dapat dijumlahkan atau dikurangkan dengan mengoperasikan
+koefisiennya, sedangkan bagian variabel tetap. Sebagai contoh, 3x + 7x
+= 10x. Namun, 3x + 7x\textasciicircum{}2 tidak dapat digabungkan menjadi satu suku.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(3*x+7*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   10 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(8*a^2-5*a^2+2*a^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                   5 a
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(3*x+7*x^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                7 x  + 3 x
+  
+\end{euleroutput}
+\eulersubheading{4. PENJUMLAHAN BENTUK ALJABAR }
+\begin{eulercomment}
+Penjumlahan bentuk aljabar dilakukan dengan menggabungkan suku-suku
+sejenis. Koefisien dari variabel yang sama dijumlahkan, sedangkan
+variabel dan pangkatnya dipertahankan. Jika terdapat suku tidak
+sejenis, suku tersebut tetap ditulis secara terpisah.
+
+Contoh: (3x + 5) + (2x + 7). Kelompokkan suku yang memuat x dan
+konstanta. Hasilnya adalah (3x + 2x) + (5 + 7) = 5x + 12. Tanda kurung
+dapat dihilangkan karena seluruh suku dijumlahkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((3*x+5)+(2*x+7))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 x + 12
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((4*a^2+3*a-8)+(2*a^2-5*a+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              6 a  - 2 a - 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((7*x^3-2*x+1)+(3*x^3+5*x-9))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 3
+                             10 x  + 3 x - 8
+  
+\end{euleroutput}
+\eulersubheading{5. LATIHAN PENJUMLAHAN BENTUK ALJABAR}
+\begin{eulercomment}
+Soal 1. Sederhanakan (5x + 3) + (4x + 8). Koefisien x dijumlahkan,
+yaitu 5 + 4, sedangkan konstanta dijumlahkan, yaitu 3 + 8.
+
+Soal 2. Sederhanakan (3a\textasciicircum{}2 + 4a - 7) + (5a\textasciicircum{}2 - 2a + 9). Kelompokkan
+suku kuadrat, suku linear, dan konstanta.
+
+Soal 3. Sederhanakan (2x\textasciicircum{}3 + 3x\textasciicircum{}2 - x + 4) + (5x\textasciicircum{}3 - x\textasciicircum{}2 + 6x - 10).
+Gabungkan suku dengan pangkat sama.
+
+Soal 4. Sederhanakan (6p\textasciicircum{}2 - 4p + 1) + (-2p\textasciicircum{}2 + 7p - 5). Perhatikan
+tanda negatif pada suku-suku di suku kedua.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((5*x+3)+(4*x+8))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 9 x + 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*a^2+4*a-7)+(5*a^2-2*a+9))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              8 a  + 2 a + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x^3+3*x^2-x+4)+(5*x^3-x^2+6*x-10))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             3      2
+                          7 x  + 2 x  + 5 x - 6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((6*p^2-4*p+1)+(-2*p^2+7*p-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              4 p  + 3 p - 4
+  
+\end{euleroutput}
+\eulersubheading{6. PENGURANGAN BENTUK ALJABAR }
+\begin{eulercomment}
+Pengurangan bentuk aljabar dilakukan dengan mengubah tanda setiap suku
+pada bentuk yang dikurangkan, kemudian menggabungkan suku-suku
+sejenis. Prinsip ini sama dengan mengurangkan suatu bilangan dengan
+bilangan lain menggunakan lawan tambahnya.
+
+Contoh: (7x + 9) - (3x + 4). Tanda kurung kedua dibuka dengan mengubah
+tanda menjadi 7x + 9 - 3x - 4. Selanjutnya diperoleh 4x + 5. Kesalahan
+yang sering terjadi adalah hanya mengurangi suku pertama dan lupa
+mengubah tanda suku berikutnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((7*x+9)-(3*x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 4 x + 5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((8*a^2+5*a-6)-(3*a^2-2*a+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             5 a  + 7 a - 10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((5*x^3-2*x^2+7*x-1)-(2*x^3+4*x^2-3*x+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             3      2
+                          3 x  - 6 x  + 10 x - 7
+  
+\end{euleroutput}
+\eulersubheading{7. LATIHAN PENGURANGAN BENTUK ALJABAR }
+\begin{eulercomment}
+Soal 1. Sederhanakan (9x + 12) - (4x + 5). Kurangkan koefisien x dan
+konstanta setelah membuka tanda kurung.
+
+Soal 2. Sederhanakan (7a\textasciicircum{}2 - 3a + 8) - (2a\textasciicircum{}2 + 5a - 4). Perhatikan
+bahwa tanda pada suku kedua berubah ketika tanda kurung dibuka.
+
+Soal 3. Sederhanakan (6m\textasciicircum{}3 + 2m\textasciicircum{}2 - 5m + 9) - (m\textasciicircum{}3 - 4m\textasciicircum{}2 + 3m - 2).
+
+Soal 4. Sederhanakan (4x\textasciicircum{}2 - 7x + 2) - (-3x\textasciicircum{}2 + 2x - 6).
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((9*x+12)-(4*x+5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 5 x + 7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((7*a^2-3*a+8)-(2*a^2+5*a-4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             5 a  - 8 a + 12
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((6*m^3+2*m^2-5*m+9)-(m^3-4*m^2+3*m-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             3      2
+                          5 m  + 6 m  - 8 m + 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((4*x^2-7*x+2)-(-3*x^2+2*x-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              7 x  - 9 x + 8
+  
+\end{euleroutput}
+\eulersubheading{8. PERKALIAN BENTUK ALJABAR }
+\begin{eulercomment}
+Perkalian bentuk aljabar menggunakan sifat distributif, yaitu
+a(b+c)=ab+ac. Setiap suku pada bentuk pertama dikalikan dengan setiap
+suku pada bentuk kedua. Setelah perkalian dilakukan, suku-suku sejenis
+dapat digabungkan.
+
+Contoh: 3x(2x + 5). Bilangan 3x dikalikan dengan 2x dan 5 sehingga
+diperoleh 6x\textasciicircum{}2 + 15x. Pada perkalian variabel dengan basis sama,
+pangkat dijumlahkan, misalnya x\textasciicircum{}2 dikalikan x\textasciicircum{}3 menghasilkan x\textasciicircum{}5.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(3*x*(2*x+5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  2
+                               6 x  + 15 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(2*a*(4*a^2-3*a+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               3      2
+                            8 a  - 6 a  + 12 a
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(x^2*x^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     5
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(4*x^2*(3*x^3-2*x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               5      3      2
+                           12 x  - 8 x  + 4 x
+  
+\end{euleroutput}
+\eulersubheading{9. PERKALIAN DUA SUKU DUA }
+\begin{eulercomment}
+Perkalian dua bentuk yang masing-masing terdiri atas dua suku sering
+disebut perkalian binomial. Setiap suku pada bentuk pertama dikalikan
+dengan kedua suku pada bentuk kedua. Hasil akhirnya disederhanakan
+dengan menggabungkan suku sejenis.
+
+Contoh: (x+2)(x+3). Perkalian menghasilkan x\textasciicircum{}2 + 3x + 2x + 6. Setelah
+suku sejenis digabungkan, diperoleh x\textasciicircum{}2 + 5x + 6. Cara ini dapat
+diperiksa dengan perintah expand pada EMT.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x+2)*(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               x  + 5 x + 6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+4)*(x+5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 9 x + 20
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x+3)*(x+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             2 x  + 15 x + 18
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*a-2)*(2*a+5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             6 a  + 11 a - 10
+  
+\end{euleroutput}
+\eulersubheading{10. PERKALIAN POLINOM }
+\begin{eulercomment}
+Polinom adalah bentuk aljabar yang terdiri atas suku-suku dengan
+pangkat variabel bilangan bulat tidak negatif. Perkalian polinom
+dilakukan dengan mengalikan setiap suku dari polinom pertama dengan
+setiap suku polinom kedua.
+
+Setelah semua perkalian dilakukan, hasilnya disusun menurut pangkat
+variabel dan suku sejenis digabungkan. Pada polinom berderajat dua
+yang dikalikan dengan polinom berderajat dua, hasil tertinggi dapat
+berderajat empat.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x^2+2*x+1)*(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 5 x  + 7 x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x^2-x+4)*(x^2+3*x-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         4      3      2
+                      2 x  + 5 x  - 3 x  + 14 x - 8
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((a^2-3*a+2)*(a^2+a+5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        4      3      2
+                       a  - 2 a  + 4 a  - 13 a + 10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x^3-2*x+1)*(x^2+x-4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       5    4      3    2
+                      x  + x  - 6 x  - x  + 9 x - 4
+  
+\end{euleroutput}
+\eulersubheading{11. SIFAT DISTRIBUTIF }
+\begin{eulercomment}
+Sifat distributif menghubungkan operasi perkalian dengan penjumlahan
+atau pengurangan. Bentuk a(b+c) setara dengan ab+ac, sedangkan a(b-c)
+setara dengan ab-ac. Sifat ini menjadi dasar dalam membuka tanda
+kurung dan mengembangkan bentuk aljabar.
+
+Sifat distributif juga berlaku apabila terdapat lebih dari dua suku di
+dalam tanda kurung. Setiap suku di luar kurung harus dikalikan dengan
+seluruh suku di dalam kurung. Jika terdapat dua tanda kurung, lakukan
+perkalian secara bertahap.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(5*(2*x+7))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                10 x + 35
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(-3*(4*x-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                15 - 12 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(2*x*(3*x^2-4*x+8))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               3      2
+                            6 x  - 8 x  + 16 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+1)*(x^2+2*x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 3 x  + 5 x + 3
+  
+\end{euleroutput}
+\eulersubheading{12. PERKALIAN BENTUK KHUSUS }
+\begin{eulercomment}
+Beberapa perkalian aljabar memiliki pola khusus sehingga dapat
+diselesaikan dengan rumus identitas. Bentuk kuadrat jumlah dua suku
+adalah (a+b)\textasciicircum{}2 = a\textasciicircum{}2+2ab+b\textasciicircum{}2. Bentuk kuadrat selisih adalah (a-b)\textasciicircum{}2 =
+a\textasciicircum{}2-2ab+b\textasciicircum{}2. Selisih dua kuadrat adalah (a+b)(a-b)=a\textasciicircum{}2-b\textasciicircum{}2.
+
+Rumus tersebut dapat mempercepat perhitungan, tetapi pengguna tetap
+harus memahami asalnya dari perkalian distributif. EMT dapat
+mengembangkan bentuk khusus untuk memeriksa kesesuaian hasil.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x+5)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 10 x + 25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x-7)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  - 14 x + 49
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x+3)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             4 x  + 12 x + 9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*a-4*b)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              2               2
+                          16 b  - 24 a b + 9 a
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+6)*(x-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  2
+                                 x  - 36
+  
+\end{euleroutput}
+\eulersubheading{13. LATIHAN PERKALIAN BENTUK ALJABAR }
+\begin{eulercomment}
+Soal 1. Kembangkan 4x(3x-2).
+
+Soal 2. Kembangkan (x+8)(x+2).
+
+Soal 3. Kembangkan (2x-5)(x+4).
+
+Soal 4. Kembangkan (3a+2)(a-6).
+
+Soal 5. Kembangkan (x\textasciicircum{}2+2x+3)(x-1).
+
+Soal 6. Kembangkan (2x\textasciicircum{}2-3x+1)(x\textasciicircum{}2+2).
+
+Soal 7. Kembangkan (5y-2)\textasciicircum{}2.
+
+Soal 8. Kembangkan (4p+3q)(4p-3q).
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(4*x*(3*x-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                               12 x  - 8 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x+8)*(x+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  + 10 x + 16
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x-5)*(x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             2 x  + 3 x - 20
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((3*a+2)*(a-6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             3 a  - 16 a - 12
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x^2+2*x+3)*(x-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              3    2
+                             x  + x  + x - 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x^2-3*x+1)*(x^2+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          4      3      2
+                       2 x  - 3 x  + 5 x  - 6 x + 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((5*y-2)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                             25 y  - 20 y + 4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((4*p+3*q)*(4*p-3*q))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2      2
+                               16 p  - 9 q
+  
+\end{euleroutput}
+\eulersubheading{14. PEMBAGIAN BENTUK ALJABAR }
+\begin{eulercomment}
+Pembagian bentuk aljabar dapat dilakukan dengan membagi koefisien dan
+mengurangkan pangkat variabel yang memiliki basis sama. Untuk bilangan
+a yang tidak nol, x\textasciicircum{}m/x\textasciicircum{}n = x\textasciicircum{}(m-n). Pembagian juga dapat diselesaikan
+dengan memfaktorkan pembilang dan penyebut terlebih dahulu.
+
+Pada pecahan aljabar, faktor yang sama pada pembilang dan penyebut
+dapat dicoret dengan syarat faktor tersebut tidak bernilai nol. Oleh
+karena itu, penyederhanaan pecahan aljabar harus tetap memperhatikan
+syarat nilai variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp((12*x^5)/(3*x^2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      3
+                                   4 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((15*a^4*b^3)/(5*a^2*b))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2  2
+                                 3 a  b
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-9)/(x-3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2+5*x+6)/(x+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 3
+  
+\end{euleroutput}
+\eulersubheading{15. PEMBAGIAN POLINOM }
+\begin{eulercomment}
+Pembagian polinom merupakan proses membagi suatu polinom dengan
+polinom lain. Jika pembagian habis, sisa pembagian sama dengan nol.
+Jika tidak habis, hasil pembagian terdiri atas hasil bagi dan sisa.
+
+Dalam pembagian polinom, derajat polinom pembagi tidak boleh lebih
+tinggi daripada derajat polinom yang dibagi jika ingin memperoleh
+hasil bagi polinom biasa. Metode pembagian bersusun dapat dilakukan
+secara manual, sedangkan EMT melalui Maxima dapat membantu memeriksa
+hasil bagi dan sisa.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: divide(x^2+5*x+6,x+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x + 3, 0]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(x^3-1,x-1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                             [x  + x + 1, 0]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(2*x^3+3*x^2-5*x+6,x+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                            [2 x  - x - 3, 12]
+  
+\end{euleroutput}
+\eulersubheading{16. PENYEDERHANAAN PECAHAN ALJABAR }
+\begin{eulercomment}
+Pecahan aljabar adalah pecahan yang pembilang atau penyebutnya memuat
+variabel. Penyederhanaan dilakukan dengan memfaktorkan pembilang dan
+penyebut, kemudian menghilangkan faktor yang sama. Faktor yang dicoret
+tidak boleh bernilai nol.
+
+Contoh: (x\textasciicircum{}2-9)/(x-3). Pembilang merupakan selisih dua kuadrat,
+sehingga x\textasciicircum{}2-9=(x-3)(x+3). Setelah faktor x-3 dicoret, diperoleh x+3
+dengan syarat x tidak sama dengan 3. Syarat tersebut tetap berasal
+dari bentuk pecahan awal.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-9)/(x-3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2+7*x+12)/(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-4*x+4)/(x-2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 2
+  
+\end{euleroutput}
+\eulersubheading{17. OPERASI PENJUMLAHAN PECAHAN ALJABAR }
+\begin{eulercomment}
+Penjumlahan pecahan aljabar mengikuti aturan penjumlahan pecahan
+biasa. Jika penyebut sama, pembilang dijumlahkan dan penyebut tetap.
+Jika penyebut berbeda, tentukan penyebut persekutuan terlebih dahulu,
+kemudian ubah setiap pecahan menjadi pecahan senilai.
+
+Dalam bentuk simbolik, penyebut persekutuan biasanya diperoleh dari
+kelipatan persekutuan atau faktorisasi penyebut. Setelah pecahan
+digabungkan, hasil dapat disederhanakan menggunakan ratsimp.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp(2/x+3/x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    5
+                                    -
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(1/x+1/(2*x))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3
+                                   ---
+                                   2 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(2/(x+1)+3/(x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    5
+                                  -----
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(1/(x+1)+1/(x+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2 x + 3
+                               ------------
+                                2
+                               x  + 3 x + 2
+  
+\end{euleroutput}
+\eulersubheading{18. OPERASI PENGURANGAN PECAHAN ALJABAR }
+\begin{eulercomment}
+Pengurangan pecahan aljabar dilakukan dengan menyamakan penyebut,
+kemudian mengurangkan pembilang. Tanda negatif harus diterapkan pada
+seluruh pembilang pecahan yang dikurangkan. Setelah itu, hasil
+disederhanakan jika terdapat faktor yang sama.
+
+Kesalahan yang sering muncul adalah mengurangkan penyebut secara
+langsung. Penyebut tidak dikurangkan. Penyebut harus disamakan
+terlebih dahulu seperti pada operasi pecahan biasa.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp(5/x-2/x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3
+                                    -
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(1/x-1/(2*x))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    1
+                                   ---
+                                   2 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(3/(x+1)-1/(x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                  -----
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(1/(x+1)-1/(x+2))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    1
+                               ------------
+                                2
+                               x  + 3 x + 2
+  
+\end{euleroutput}
+\eulersubheading{19. OPERASI PERKALIAN DAN PEMBAGIAN PECAHAN ALJABAR }
+\begin{eulercomment}
+Perkalian pecahan aljabar dilakukan dengan mengalikan pembilang dengan
+pembilang dan penyebut dengan penyebut. Sebelum atau sesudah
+perkalian, faktor yang sama dapat disederhanakan selama faktor
+tersebut bukan nol.
+
+Pembagian pecahan aljabar dilakukan dengan mengalikan pecahan pertama
+dengan kebalikan pecahan kedua. Pecahan yang menjadi pembagi tidak
+boleh bernilai nol. Oleh sebab itu, syarat variabel perlu diperhatikan
+pada setiap bentuk.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp((2*x/3)*(9/(4*x)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3
+                                    -
+                                    2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(((x+1)/(x+2))*((x+2)/(x-3)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 1
+                                  -----
+                                  x - 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((2/x)/(4/(x+3)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 3
+                                  -----
+                                   2 x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(((x^2-4)/(x+1))/((x-2)/(x+1)))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 2
+  
+\end{euleroutput}
+\eulersubheading{20. PERPANGKATAN BENTUK ALJABAR }
+\begin{eulercomment}
+Perpangkatan menyatakan perkalian berulang dari faktor yang sama.
+Untuk basis yang sama, berlaku a\textasciicircum{}m*a\textasciicircum{}n=a\textasciicircum{}(m+n), a\textasciicircum{}m/a\textasciicircum{}n=a\textasciicircum{}(m-n) untuk
+a tidak nol, dan (a\textasciicircum{}m)\textasciicircum{}n=a\textasciicircum{}(mn). Pangkat nol dari bilangan bukan nol
+bernilai satu.
+
+Jika suatu bentuk yang terdiri atas beberapa suku dipangkatkan,
+gunakan identitas aljabar atau kembangkan perkalian secara berulang.
+Contohnya (x+2)\textasciicircum{}2 tidak sama dengan x\textasciicircum{}2+4, karena terdapat suku tengah
+4x.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x+2)^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                               x  + 4 x + 4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x-3)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           3      2
+                          x  - 9 x  + 27 x - 27
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*a*b)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    3  3
+                                 8 a  b
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(x^7/x^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     4
+                                    x
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x^2)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                     6
+                                    x
+  
+\end{euleroutput}
+\eulersubheading{21. PEMANGKATAN BINOMIAL }
+\begin{eulercomment}
+Pemangkatan binomial adalah pemangkatan bentuk aljabar yang terdiri
+atas dua suku. Untuk pangkat dua, hasil dapat menggunakan identitas
+kuadrat jumlah atau selisih. Untuk pangkat tiga, hasil dapat diperoleh
+dengan mengalikan binomial secara berulang atau menggunakan teorema
+binomial.
+
+Teorema binomial menyatakan bahwa (a+b)\textasciicircum{}n dapat dikembangkan menjadi
+jumlah suku yang koefisiennya berkaitan dengan kombinasi. EMT dapat
+membantu mengembangkan pangkat yang lebih tinggi sehingga pola
+koefisien lebih mudah diamati.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x+1)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  + 3 x  + 3 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((x-2)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            3      2
+                           x  - 6 x  + 12 x - 8
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x+1)^4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         4       3       2
+                     16 x  + 32 x  + 24 x  + 8 x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((a-b)^4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                    4        3      2  2      3      4
+                   b  - 4 a b  + 6 a  b  - 4 a  b + a
+  
+\end{euleroutput}
+\eulersubheading{22. PEMFAKTORAN BENTUK ALJABAR }
+\begin{eulercomment}
+Pemfaktoran adalah proses mengubah bentuk penjumlahan atau pengurangan
+menjadi bentuk perkalian faktor-faktor. Pemfaktoran merupakan
+kebalikan dari pengembangan. Misalnya, x\textasciicircum{}2+5x+6 dapat difaktorkan
+menjadi (x+2)(x+3).
+
+Pemfaktoran bermanfaat untuk menyederhanakan pecahan aljabar,
+menyelesaikan persamaan, dan menentukan akar-akar polinom. EMT
+menyediakan perintah factor untuk mencari bentuk faktor dari ekspresi
+simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 2) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2+7*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 3) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(2*x^2+8*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2 x (x + 4)
+  
+\end{euleroutput}
+\eulersubheading{23. FAKTOR PERSEKUTUAN TERBESAR }
+\begin{eulercomment}
+Pemfaktoran dengan faktor persekutuan dilakukan dengan mencari faktor
+yang terdapat pada setiap suku. Faktor tersebut dikeluarkan dari
+bentuk aljabar, sedangkan sisa setiap suku ditempatkan di dalam tanda
+kurung.
+
+Contoh: 6x\textasciicircum{}2+9x memiliki faktor persekutuan 3x. Dengan mengeluarkan 3x
+diperoleh 3x(2x+3). Pemfaktoran ini dapat diperiksa dengan
+mengembangkan kembali hasilnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(6*x^2+9*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              3 x (2 x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(12*a^3-18*a^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                              6 a  (2 a - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(15*x^3*y+20*x^2*y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                            5 x  y (4 y + 3 x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(3*x*(2*x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2
+                                6 x  + 9 x
+  
+\end{euleroutput}
+\eulersubheading{24. FAKTORISASI SELISIH DUA KUADRAT }
+\begin{eulercomment}
+Selisih dua kuadrat memiliki bentuk a\textasciicircum{}2-b\textasciicircum{}2 dan dapat difaktorkan
+menjadi (a-b)(a+b). Bentuk ini berbeda dari jumlah dua kuadrat, yang
+pada bilangan real umumnya tidak dapat difaktorkan dengan pola yang
+sama.
+
+Pola selisih dua kuadrat dapat digunakan untuk memfaktorkan ekspresi
+seperti x\textasciicircum{}2-16, 9a\textasciicircum{}2-25, dan 4x\textasciicircum{}2-y\textasciicircum{}2. Setelah pemfaktoran, hasil
+dapat diuji dengan mengembangkan kembali faktor-faktornya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 4) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(9*a^2-25)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           (3 a - 5) (3 a + 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(4*x^2-y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          - (y - 2 x) (y + 2 x)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x-y)*(2*x+y))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2    2
+                                4 x  - y
+  
+\end{euleroutput}
+\eulersubheading{25. FAKTORISASI TRINOMIAL KUADRAT }
+\begin{eulercomment}
+Trinomial kuadrat adalah bentuk aljabar ax\textasciicircum{}2+bx+c dengan a tidak sama
+dengan nol. Untuk bentuk x\textasciicircum{}2+bx+c, pemfaktoran dapat dilakukan dengan
+mencari dua bilangan yang jumlahnya b dan hasil kalinya c.
+
+Contoh x\textasciicircum{}2+7x+12. Dua bilangan yang jumlahnya 7 dan hasil kalinya 12
+adalah 3 dan 4. Oleh karena itu, bentuk tersebut dapat ditulis sebagai
+(x+3)(x+4). Untuk koefisien x\textasciicircum{}2 selain satu, proses dapat lebih
+panjang dan dapat dibantu dengan factor.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+7*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 3) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2+x-12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(2*x^2+7*x+3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            (x + 3) (2 x + 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(3*x^2-10*x+8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            (x - 2) (3 x - 4)
+  
+\end{euleroutput}
+\eulersubheading{26. FAKTORISASI BENTUK KUADRAT SEMPURNA }
+\begin{eulercomment}
+Bentuk kuadrat sempurna merupakan hasil pemangkatan binomial, yaitu
+a\textasciicircum{}2+2ab+b\textasciicircum{}2=(a+b)\textasciicircum{}2 atau a\textasciicircum{}2-2ab+b\textasciicircum{}2=(a-b)\textasciicircum{}2. Ciri utamanya adalah
+suku pertama dan suku terakhir merupakan kuadrat sempurna, sedangkan
+suku tengah sama dengan dua kali hasil kali akar kedua suku kuadrat.
+
+Bentuk kuadrat sempurna sering muncul dalam penyelesaian persamaan
+kuadrat dan penyusunan bentuk puncak fungsi kuadrat. Pemahaman pola
+ini membantu mengenali struktur ekspresi tanpa mencoba faktor secara
+acak.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+6*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-10*x+25)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(4*x^2+12*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                         2
+                                (2 x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(9*a^2-24*a*b+16*b^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                          2
+                               (4 b - 3 a)
+  
+\end{euleroutput}
+\eulersubheading{27. FAKTORISASI POLINOM DERAJAT TIGA }
+\begin{eulercomment}
+Polinom derajat tiga memiliki pangkat tertinggi tiga. Beberapa polinom
+derajat tiga dapat difaktorkan dengan mencari faktor linear terlebih
+dahulu, kemudian memfaktorkan hasil bagi yang berbentuk kuadrat.
+
+Identitas jumlah kubus adalah a\textasciicircum{}3+b\textasciicircum{}3=(a+b)(a\textasciicircum{}2-ab+b\textasciicircum{}2), sedangkan
+selisih kubus adalah a\textasciicircum{}3-b\textasciicircum{}3=(a-b)(a\textasciicircum{}2+ab+b\textasciicircum{}2). Identitas ini dapat
+digunakan untuk mengenali pola faktorisasi kubik.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3+8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                          (x + 2) (x  - 2 x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^3-27)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                          (x - 3) (x  + 3 x + 9)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(8*a^3- b^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   2              2
+                     - (b - 2 a) (b  + 2 a b + 4 a )
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^3+2*x^2-x-2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 1) (x + 1) (x + 2)
+  
+\end{euleroutput}
+\eulersubheading{28. SUBSTITUSI NILAI KE DALAM BENTUK ALJABAR }
+\begin{eulercomment}
+Substitusi adalah proses mengganti variabel dengan nilai tertentu.
+Setelah nilai dimasukkan, ekspresi aljabar dapat dihitung secara
+numerik. Substitusi digunakan untuk menentukan nilai fungsi, memeriksa
+identitas, dan menguji apakah suatu nilai memenuhi persamaan.
+
+Contoh: jika f(x)=2x\textasciicircum{}2-3x+4, maka untuk x=2 diperoleh
+f(2)=2(2)\textasciicircum{}2-3(2)+4=6. Dalam Maxima, perintah subst dapat digunakan
+untuk mengganti variabel pada suatu ekspresi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: subst(x=2,2*x^2-3*x+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(x=-1,x^3-2*x^2+5*x-7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   - 15
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([x=2,y=3],x^2+2*x*y+y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(a=4,3*a^2-2*a+1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    41
+  
+\end{euleroutput}
+\eulersubheading{29. MENENTUKAN NILAI EKSPRESI DENGAN BEBERAPA VARIABEL }
+\begin{eulercomment}
+Bentuk aljabar dapat memuat lebih dari satu variabel. Untuk menentukan
+nilainya, semua variabel yang muncul harus diberi nilai. Substitusi
+dilakukan secara serentak sesuai informasi yang diberikan.
+
+Sebagai contoh, ekspresi x\textasciicircum{}2+2xy+y\textasciicircum{}2 untuk x=2 dan y=3 bernilai 25.
+Bentuk tersebut juga merupakan kuadrat sempurna, yaitu (x+y)\textasciicircum{}2. Dua
+cara ini menunjukkan hubungan antara substitusi dan identitas aljabar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: subst([x=2,y=3],x^2+2*x*y+y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    25
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([a=1,b=4],3*a^2-2*a*b+b^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([p=5,q=2],p^2-q^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    21
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([x=-2,y=4],2*x^2-3*x*y+y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    48
+  
+\end{euleroutput}
+\eulersubheading{30. MENYEDERHANAKAN EKSPRESI ALJABAR DENGAN MAXIMA }
+\begin{eulercomment}
+Penyederhanaan ekspresi bertujuan menuliskan bentuk yang setara dalam
+susunan lebih ringkas. Perintah expand mengembangkan perkalian dan
+pangkat, factor mencari bentuk perkalian faktor, sedangkan ratsimp
+menyederhanakan ekspresi rasional.
+
+Pemilihan perintah harus disesuaikan dengan tujuan. Jika ingin membuka
+tanda kurung, gunakan expand. Jika ingin memperoleh faktor-faktor,
+gunakan factor. Jika bentuknya berupa pecahan rasional, gunakan
+ratsimp. Hasil yang berbeda bentuknya belum tentu berbeda nilai;
+kesetaraan dapat diperiksa dengan menyederhanakan selisih kedua
+ekspresi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand((x+2)*(x-5))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               2
+                              x  - 3 x - 10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-3*x-10)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-4)/(x^2-4*x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 2
+                                  -----
+                                  x - 2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2+3*x+2)/(x^2-1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 2
+                                  -----
+                                  x - 1
+  
+\end{euleroutput}
+\eulersubheading{31. MENYELESAIKAN PERSAMAAN LINEAR }
+\begin{eulercomment}
+Persamaan linear satu variabel adalah persamaan yang pangkat tertinggi
+variabelnya satu. Bentuk umum persamaan linear satu variabel adalah
+ax+b=0 dengan a tidak sama dengan nol. Penyelesaian persamaan adalah
+nilai variabel yang membuat kedua ruas bernilai sama.
+
+Untuk menyelesaikan persamaan, lakukan operasi yang sama pada kedua
+ruas. Tujuannya adalah mengisolasi variabel. EMT melalui Maxima dapat
+menggunakan perintah solve untuk memperoleh nilai penyelesaian secara
+simbolik.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x+5=17,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(5*x-7=18,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 5]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*(x-2)=2*x+5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 11]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(4*x+9=2*x-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 6]
+  
+\end{euleroutput}
+\eulersubheading{32. PERSAMAAN LINEAR DENGAN PECAHAN }
+\begin{eulercomment}
+Persamaan linear dapat memuat pecahan. Salah satu cara
+menyelesaikannya adalah mengalikan kedua ruas dengan kelipatan
+persekutuan terkecil penyebut agar pecahan hilang. Setelah itu,
+persamaan diselesaikan seperti persamaan linear biasa.
+
+Ketika menggunakan EMT, persamaan dapat langsung dimasukkan ke
+perintah solve. Namun, pengguna tetap perlu memahami langkah manual
+agar dapat memeriksa apakah penyelesaian sesuai dengan persamaan awal.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x/2+3=7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 8]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((x-1)/3+(x+2)/2=4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x/5-1=3*x/10+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 30]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((3*x+1)/4=(x-2)/2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 5]
+  
+\end{euleroutput}
+\eulersubheading{33. PERSAMAAN KUADRAT}
+\begin{eulercomment}
+Persamaan kuadrat adalah persamaan dengan pangkat tertinggi variabel
+dua. Bentuk umumnya ax\textasciicircum{}2+bx+c=0 dengan a tidak sama dengan nol.
+Penyelesaian persamaan kuadrat disebut akar- akar persamaan.
+
+Persamaan kuadrat dapat diselesaikan melalui pemfaktoran, melengkapkan
+kuadrat sempurna, atau rumus kuadrat. Rumus kuadrat adalah x=(-b plus
+atau minus akar(b\textasciicircum{}2-4ac))/(2a). Nilai diskriminan D=b\textasciicircum{}2-4ac menentukan
+jenis akar: dua akar real berbeda jika D positif, satu akar real
+kembar jika D nol, dan akar kompleks jika D negatif.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2-5*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 3, x = 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x^2-7*x+3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                          1
+                              [x = 3, x = -]
+                                          2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+2*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [x = - 2 I - 1, x = 2 I - 1]
+  
+\end{euleroutput}
+\eulersubheading{34. PERSAMAAN KUADRAT DENGAN PEMFAKTORAN }
+\begin{eulercomment}
+Pemfaktoran dapat digunakan apabila bentuk kuadrat dapat ditulis
+sebagai hasil kali dua faktor linear. Setelah persamaan ditulis dalam
+bentuk hasil kali sama dengan nol, gunakan sifat hasil kali nol: jika
+AB=0, maka A=0 atau B=0.
+
+Contoh: x\textasciicircum{}2-5x+6=0 dapat difaktorkan menjadi (x-2)(x-3)=0. Oleh karena
+itu, penyelesaiannya adalah x=2 atau x=3. Hasil tersebut dapat
+diperiksa dengan substitusi ke persamaan semula.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve((x-2)*(x-3)=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(2*x^2+x-6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            (x + 2) (2 x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x^2+x-6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  3
+                             [x = -, x = - 2]
+                                  2
+  
+\end{euleroutput}
+\eulersubheading{35. SISTEM PERSAMAAN LINEAR DUA VARIABEL }
+\begin{eulercomment}
+Sistem persamaan linear dua variabel terdiri atas dua persamaan linear
+yang memuat dua variabel, biasanya x dan y. Penyelesaian sistem adalah
+pasangan terurut (x,y) yang memenuhi kedua persamaan sekaligus.
+
+Metode penyelesaian secara manual antara lain metode substitusi,
+eliminasi, dan grafik. Dalam Maxima, perintah solve dapat digunakan
+dengan memasukkan daftar persamaan dan daftar variabel yang dicari.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y=10, x-y=2],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 6, y = 4]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([2*x+3*y=13, x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  16      11
+                            [[x = --, y = --]]
+                                  5       5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([3*x+2*y=16, x+2*y=8],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 4, y = 2]]
+  
+\end{euleroutput}
+\eulersubheading{36. SISTEM PERSAMAAN LINEAR TIGA VARIABEL }
+\begin{eulercomment}
+Sistem persamaan linear tiga variabel terdiri atas tiga persamaan yang
+memuat variabel x, y, dan z. Penyelesaiannya berupa tripel terurut
+yang memenuhi seluruh persamaan.
+
+Metode eliminasi dapat digunakan untuk mengurangi jumlah variabel
+secara bertahap. EMT dapat membantu memperoleh pasangan atau tripel
+penyelesaian, sedangkan langkah manual menjelaskan bagaimana
+persamaan-persamaan tersebut saling dikombinasikan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y+z=6, x-y+z=2, 2*x+y-z=1],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([2*x+y+z=7, x+2*y+z=8, x+y+2*z=9],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\eulersubheading{37. SOAL CERITA YANG DIMODELKAN DENGAN ALJABAR }
+\begin{eulercomment}
+Aljabar dapat digunakan untuk memodelkan masalah sehari-hari. Langkah
+awal adalah menentukan variabel yang mewakili besaran yang belum
+diketahui. Selanjutnya, informasi dalam soal diterjemahkan menjadi
+persamaan atau ekspresi aljabar.
+
+Setelah model diperoleh, persamaan diselesaikan dan hasilnya
+ditafsirkan sesuai konteks. Jawaban perlu diperiksa apakah memenuhi
+syarat soal, misalnya jumlah benda tidak negatif atau ukuran panjang
+bernilai positif.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y=30, 2*x+3*y=70],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [[x = 20, y = 10]]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*x+2*(x+5)=40,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([2*x+3*y=24, x+y=10],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 6, y = 4]]
+  
+\end{euleroutput}
+\eulersubheading{38. PEMERIKSAAN HASIL DAN KESALAHAN UMUM }
+\begin{eulercomment}
+Setiap hasil penyelesaian aljabar perlu diperiksa. Untuk persamaan,
+substitusikan nilai yang diperoleh ke persamaan awal. Untuk identitas
+atau penyederhanaan, kurangkan dua bentuk yang dibandingkan lalu
+sederhanakan selisihnya. Jika hasil selisih nol, kedua bentuk setara
+pada domain yang diperhatikan.
+
+Kesalahan umum meliputi menggabungkan suku tidak sejenis, salah
+mengubah tanda ketika membuka kurung, salah menjumlahkan pangkat,
+menghilangkan syarat penyebut tidak nol, dan salah memasukkan tanda
+sama dengan. Pemeriksaan dengan EMT dapat membantu menemukan
+kesalahan, tetapi tidak menggantikan penalaran.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: ratsimp((x+2)*(x+3)-(x^2+5*x+6))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    0
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-9)-(x-3)*(x+3))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    0
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(x=2,2*x+5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(x=2,x^2-5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    0
+  
+\end{euleroutput}
+\eulersubheading{39. LATIHAN TERPADU OPERASI BENTUK ALJABAR }
+\begin{eulercomment}
+Latihan berikut menggabungkan beberapa jenis operasi. Setiap soal
+sebaiknya diselesaikan terlebih dahulu secara manual, kemudian
+diperiksa dengan EMT. Tuliskan alasan mengapa suatu operasi atau
+perintah digunakan.
+
+Soal 1. Sederhanakan 4x+7x-3x+8-5.
+
+Soal 2. Sederhanakan 3(2x-5)+4(x+1).
+
+Soal 3. Kembangkan (2x+3)(x-4).
+
+Soal 4. Faktorkan x\textasciicircum{}2-2x-15.
+
+Soal 5. Sederhanakan (x\textasciicircum{}2-16)/(x+4).
+
+Soal 6. Sederhanakan 2/(x+1)+3/(x+1).
+
+Soal 7. Tentukan nilai 2x\textasciicircum{}2-3x+1 untuk x=-2.
+
+Soal 8. Selesaikan 5x-9=2x+12.
+
+Soal 9. Selesaikan x\textasciicircum{}2-7x+12=0.
+
+Soal 10. Selesaikan sistem x+y=12 dan 2x-y=3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: expand(4*x+7*x-3*x+8-5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 8 x + 3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand(3*(2*x-5)+4*(x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                10 x - 11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: expand((2*x+3)*(x-4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                2
+                             2 x  - 5 x - 12
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-2*x-15)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-16)/(x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp(2/(x+1)+3/(x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    5
+                                  -----
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst(x=-2,2*x^2-3*x+1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    15
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(5*x-9=2*x+12,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 7]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-7*x+12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 4]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([x+y=12,2*x-y=3],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 5, y = 7]]
+  
+\end{euleroutput}
+\eulersubheading{40. LATIHAN LANJUTAN DAN PEMBAHASAN }
+\begin{eulercomment}
+Soal 1. Kembangkan dan sederhanakan (x+2)(x\textasciicircum{}2-2x+4). Bentuk ini
+berkaitan dengan identitas jumlah kubus.
+
+Soal 2. Faktorkan 4x\textasciicircum{}2-12x+9. Periksa apakah bentuk tersebut merupakan
+kuadrat sempurna.
+
+Soal 3. Sederhanakan (x\textasciicircum{}2-1)/(x\textasciicircum{}2+2x+1). Perhatikan faktor yang sama
+dan syarat penyebut tidak nol.
+
+Soal 4. Selesaikan 3(x-2)-2(2x+1)=7.
+
+Soal 5. Selesaikan 2x\textasciicircum{}2-5x-3=0.
+
+Soal 6. Selesaikan sistem 2x+y=11 dan x-2y=-1.
+
+Soal 7. Tentukan nilai x\textasciicircum{}2+xy+y\textasciicircum{}2 untuk x=1 dan y=2.
+
+Soal 8. Bagi x\textasciicircum{}3+2x\textasciicircum{}2-x-2 dengan x+2, lalu tentukan hasil bagi dan
+sisanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor((x+2)*(x^2-2*x+4))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                          (x + 2) (x  - 2 x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(4*x^2-12*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                         2
+                                (2 x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: ratsimp((x^2-1)/(x^2+2*x+1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x - 1
+                                  -----
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*(x-2)-2*(2*x+1)=7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 15]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x^2-5*x-3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                           1
+                             [x = 3, x = - -]
+                                           2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve([2*x+y=11,x-2*y=-1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  21      13
+                            [[x = --, y = --]]
+                                  5       5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: subst([x=1,y=2],x^2+x*y+y^2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: divide(x^3+2*x^2-x-2,x+2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 2
+                               [x  - 1, 0]
+  
+\end{euleroutput}
+\eulersubheading{41. KESIMPULAN}
+\begin{eulercomment}
+Operasi bentuk aljabar merupakan dasar penting untuk mempelajari
+berbagai materi matematika lanjutan. Operasi penjumlahan dan
+pengurangan dilakukan dengan memperhatikan suku sejenis. Perkalian
+menggunakan sifat distributif dan aturan perpangkatan, sedangkan
+pembagian dapat diselesaikan melalui penyederhanaan faktor atau
+pembagian polinom.
+
+Pemfaktoran merupakan proses mengubah bentuk aljabar menjadi perkalian
+faktor. Bentuk khusus seperti selisih dua kuadrat, kuadrat sempurna,
+trinomial kuadrat, jumlah kubus, dan selisih kubus dapat membantu
+proses pemfaktoran. Substitusi digunakan untuk menentukan nilai
+ekspresi, sedangkan persamaan aljabar diselesaikan untuk memperoleh
+nilai variabel yang memenuhi hubungan yang diberikan.
+
+Euler Math Toolbox membantu proses penyelesaian melalui komputasi
+simbolik Maxima. Perintah expand, factor, ratsimp, subst, divide, dan
+solve memiliki fungsi yang berbeda sesuai jenis persoalan. Pengguna
+perlu memilih perintah dengan tepat, membaca hasil, serta memeriksa
+kembali kesesuaian hasil dengan konsep matematika.
+
+Dengan memadukan penyelesaian manual dan bantuan EMT, proses belajar
+aljabar dapat menjadi lebih terstruktur. Perhitungan komputer
+mempercepat pemeriksaan, sedangkan pemahaman konsep tetap menjadi
+dasar utama dalam menentukan langkah penyelesaian dan menafsirkan
+jawaban.
+
+\end{eulercomment}
+\eulersubheading{PENYELESAIAN MASALAH-MASALAH ALJABAR (Menyelesaikan Persamaan dan}
+\begin{eulercomment}
+Pertidaksamaan)
+
+\end{eulercomment}
+\eulersubheading{PENDAHULUAN}
+\begin{eulercomment}
+Aljabar menggunakan simbol dan variabel untuk menyatakan hubungan
+bilangan. Persamaan menyatakan dua bentuk bernilai sama.
+Pertidaksamaan menyatakan hubungan lebih besar, lebih kecil, atau sama
+dengan. Solusi persamaan adalah nilai variabel yang membuat persamaan
+benar, sedangkan solusi pertidaksamaan merupakan himpunan nilai yang
+memenuhi hubungan tersebut. EMT membantu menghitung, memfaktorkan,
+menyederhanakan, dan memeriksa bentuk aljabar. Hasil komputasi perlu
+ditafsirkan sesuai domain dan konteks soal.
+
+\end{eulercomment}
+\eulersubheading{BAB I. PERINTAH DASAR }
+\begin{eulerprompt}
+>$solve(3*x+6=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$factor(x^2-5*x+6)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left(x-3\right)\,\left(x-2\right)
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$expand((x-2)*(x-3))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x^2-5\,x+6
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$ratsimp((x^2-1)/(x-1))
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+x+1
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Bentuk terakhir menjadi x+1 dengan syarat x tidak sama dengan 1.
+
+\end{eulercomment}
+\eulersubheading{BAB II. PERSAMAAN LINEAR }
+\begin{eulercomment}
+Contoh 1. Selesaikan 3x-4=2x-7. Kumpulkan suku yang memuat x pada satu
+ruas, lalu isolasi variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x-4=2*x-7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-3. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 2. Selesaikan 4x-3=3x-5. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x-3=3*x-5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-2. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 3. Selesaikan 5x-2=4x-3. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x-2=4*x-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 4. Selesaikan 6x-1=1x-1. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(6*x-1=1*x-1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 0]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=0. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 5. Selesaikan 7x+0=2x+5. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(7*x+0=2*x+5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 6. Selesaikan 8x+1=3x+11. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(8*x+1=3*x+11,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=2. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 7. Selesaikan 2x+2=4x-4. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x+2=4*x-4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=3. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 8. Selesaikan 3x+3=1x+11. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x+3=1*x+11,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=4. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 9. Selesaikan 4x+4=2x-4. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x+4=2*x-4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-4. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 10. Selesaikan 5x+5=3x-1. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x+5=3*x-1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-3. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 11. Selesaikan 6x-5=4x-9. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(6*x-5=4*x-9,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-2. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 12. Selesaikan 7x-4=1x-10. Kumpulkan suku yang memuat x pada satu ruas, lalu
+isolasi variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(7*x-4=1*x-10,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 13. Selesaikan 8x-3=2x-3. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(8*x-3=2*x-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 0]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=0. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 14. Selesaikan 2x-2=3x-3. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x-2=3*x-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 15. Selesaikan 3x-1=4x-3. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x-1=4*x-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=2. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 16. Selesaikan 4x+0=1x+9. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x+0=1*x+9,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=3. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 17. Selesaikan 5x+1=2x+13. Kumpulkan suku yang memuat x pada satu ruas, lalu
+isolasi variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x+1=2*x+13,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=4. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 18. Selesaikan 6x+2=3x-10. Kumpulkan suku yang memuat x pada satu ruas, lalu
+isolasi variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(6*x+2=3*x-10,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-4. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 19. Selesaikan 7x+3=4x-6. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(7*x+3=4*x-6,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-3. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 20. Selesaikan 8x+4=1x-10. Kumpulkan suku yang memuat x pada satu ruas, lalu
+isolasi variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(8*x+4=1*x-10,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-2. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 21. Selesaikan 2x+5=2x+5. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x+5=2*x+5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   all
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=-1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 22. Selesaikan 3x-5=3x-5. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x-5=3*x-5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   all
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=0. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 23. Selesaikan 4x-4=4x-4. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x-4=4*x-4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                   all
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=1. Substitusi ke persamaan awal dapat digunakan sebagai pemeriksaan.
+
+Contoh 24. Selesaikan 5x-3=1x+5. Kumpulkan suku yang memuat x pada satu ruas, lalu isolasi
+variabel.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x-3=1*x+5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Solusi: x=2. Substitusi ke persamaan awal dapat digunakan sebagai
+pemeriksaan.
+
+\end{eulercomment}
+\eulersubheading{BAB III. PERSAMAAN KUADRAT }
+\begin{eulercomment}
+Contoh 25. Selesaikan x\textasciicircum{}2-3*x+2=0. Faktorkan polinom dan gunakan sifat
+hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-3*x+2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 2) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-3*x+2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=1 dan x=2.
+
+Contoh 26. Selesaikan x\textasciicircum{}2-3*x-10=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-3*x-10)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-3*x-10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 2, x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-2 dan x=5.
+
+Contoh 27. Selesaikan x\textasciicircum{}2-7*x+12=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-7*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 4) (x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-7*x+12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=3 dan x=4.
+
+Contoh 28. Selesaikan x\textasciicircum{}2+5*x+4=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+5*x+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 1) (x + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+5*x+4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [x = - 4, x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-4 dan x=-1.
+
+Contoh 29. Selesaikan x\textasciicircum{}2-9*x+14=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-9*x+14)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-9*x+14=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 7, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=2 dan x=7.
+
+Contoh 30. Selesaikan x\textasciicircum{}2-3*x-18=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-3*x-18)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 6) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-3*x-18=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 6, x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-3 dan x=6.
+
+Contoh 31. Selesaikan x\textasciicircum{}2-6*x+5=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-6*x+5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-6*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=1 dan x=5.
+
+Contoh 32. Selesaikan x\textasciicircum{}2+3*x-10=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+3*x-10)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 2) (x + 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+3*x-10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 5, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-5 dan x=2.
+
+Contoh 33. Selesaikan x\textasciicircum{}2-10*x+24=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-10*x+24)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 6) (x - 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-10*x+24=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 6, x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=4 dan x=6.
+
+Contoh 34. Selesaikan x\textasciicircum{}2+9*x+14=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+9*x+14)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 2) (x + 7)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+9*x+14=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [x = - 2, x = - 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-2 dan x=-7.
+
+Contoh 35. Selesaikan x\textasciicircum{}2-11*x+24=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-11*x+24)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 8) (x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-11*x+24=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 8]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=3 dan x=8.
+
+Contoh 36. Selesaikan x\textasciicircum{}2-6*x-7=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-6*x-7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x + 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-6*x-7=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 7, x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-1 dan x=7.
+
+Contoh 37. Selesaikan x\textasciicircum{}2-11*x+18=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-11*x+18)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 9) (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-11*x+18=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 9, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=2 dan x=9.
+
+Contoh 38. Selesaikan x\textasciicircum{}2+5*x-6=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+5*x-6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 1) (x + 6)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+5*x-6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 6, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-6 dan x=1.
+
+Contoh 39. Selesaikan x\textasciicircum{}2-12*x+35=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2-12*x+35)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x - 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-12*x+35=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 7, x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=5 dan x=7.
+
+Contoh 40. Selesaikan x\textasciicircum{}2+8*x+15=0. Faktorkan polinom dan gunakan sifat hasil kali nol.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^2+8*x+15)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x + 3) (x + 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2+8*x+15=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                            [x = - 3, x = - 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Akar persamaan adalah x=-3 dan x=-5.
+
+\end{eulercomment}
+\eulersubheading{BAB IV. PERSAMAAN POLINOM }
+\begin{eulercomment}
+Contoh 41. Selesaikan x\textasciicircum{}3-6*x\textasciicircum{}2+11*x-6=0. Faktorkan polinom untuk
+menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3-6*x^2+11*x-6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 2) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3-6*x^2+11*x-6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = 1, x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 42. Selesaikan x\textasciicircum{}3+x\textasciicircum{}2-4*x-4=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3+x^2-4*x-4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 2) (x + 1) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3+x^2-4*x-4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [x = - 2, x = - 1, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 43. Selesaikan x\textasciicircum{}4-5*x\textasciicircum{}2+4=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^4-5*x^2+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     (x - 2) (x - 1) (x + 1) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^4-5*x^2+4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     [x = - 2, x = 2, x = - 1, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 44. Selesaikan x\textasciicircum{}3-3*x\textasciicircum{}2-4*x+12=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3-3*x^2-4*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 2) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3-3*x^2-4*x+12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [x = - 2, x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 45. Selesaikan x\textasciicircum{}3-7*x+6=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3-7*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 2) (x - 1) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3-7*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [x = 1, x = 2, x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 46. Selesaikan x\textasciicircum{}4-16=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^4-16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                           2
+                         (x - 2) (x + 2) (x  + 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^4-16=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                   [x = 2 I, x = - 2, x = - 2 I, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 47. Selesaikan x\textasciicircum{}3+2*x\textasciicircum{}2-x-2=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3+2*x^2-x-2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 1) (x + 1) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3+2*x^2-x-2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                        [x = - 2, x = - 1, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 48. Selesaikan x\textasciicircum{}3-4*x\textasciicircum{}2+x+6=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3-4*x^2+x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 2) (x + 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3-4*x^2+x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [x = 3, x = - 1, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 49. Selesaikan x\textasciicircum{}4-13*x\textasciicircum{}2+36=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^4-13*x^2+36)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     (x - 3) (x - 2) (x + 2) (x + 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^4-13*x^2+36=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                     [x = - 2, x = 2, x = - 3, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+Contoh 50. Selesaikan x\textasciicircum{}3-2*x\textasciicircum{}2-5*x+6=0. Faktorkan polinom untuk menemukan akar.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: factor(x^3-2*x^2-5*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         (x - 3) (x - 1) (x + 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^3-2*x^2-5*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [x = 3, x = - 2, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa akar dengan substitusi jika diperlukan.
+
+\end{eulercomment}
+\eulersubheading{BAB V. PERSAMAAN RASIONAL DAN IRASIONAL }
+\begin{eulercomment}
+Contoh 51. Selesaikan (x+1)/(x-2)=3. Syarat x tidak sama dengan 2.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((x+1)/(x-2)=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      7
+                                 [x = -]
+                                      2
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 52. Selesaikan 1/x+1/2=1. Syarat x tidak sama dengan 0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(1/x+1/2=1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 53. Selesaikan (2*x-1)/(x+3)=1. Syarat x tidak sama dengan -3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((2*x-1)/(x+3)=1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 54. Selesaikan (x-4)/(x+1)=2. Syarat x tidak sama dengan -1.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((x-4)/(x+1)=2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 55. Selesaikan sqrt(x+1)=3. Syarat x\textgreater{}=-1.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(x+1)=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 8]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 56. Selesaikan sqrt(2*x+3)=x. Syarat x\textgreater{}=0; periksa kandidat setelah dikuadratkan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(2*x+3)=x,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                           [x = sqrt(2 x + 3)]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 57. Selesaikan sqrt(x+5)=x-1. Syarat x\textgreater{}=1; periksa hasil pada persamaan asal.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(x+5)=x-1,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = sqrt(x + 5) + 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+Contoh 58. Selesaikan sqrt(3*x-2)=4. Syarat x\textgreater{}=2/3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(3*x-2)=4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Periksa syarat domain dan substitusikan solusi ke persamaan awal.
+
+\end{eulercomment}
+\eulersubheading{BAB VI. SISTEM PERSAMAAN }
+\begin{eulercomment}
+Contoh 59. Selesaikan sistem [x+y=7,x-y=1]. Solusi harus memenuhi
+seluruh persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y=7,x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 4, y = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 60. Selesaikan sistem [2*x+3*y=12,x-y=1]. Solusi harus memenuhi seluruh persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([2*x+3*y=12,x-y=1],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 2]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 61. Selesaikan sistem [3*x+y=11,x+2*y=9]. Solusi harus memenuhi seluruh persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([3*x+y=11,x+2*y=9],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  13      16
+                            [[x = --, y = --]]
+                                  5       5
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 62. Selesaikan sistem [x+y=10,2*x-y=5]. Solusi harus memenuhi seluruh persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y=10,2*x-y=5],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 5, y = 5]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 63. Selesaikan sistem [2*x-y=4,x+y=5]. Solusi harus memenuhi seluruh persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([2*x-y=4,x+y=5],[x,y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 2]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Contoh 64. Selesaikan sistem [x+y+z=6,2*x-y+z=3,x+2*y-z=2]. Solusi harus memenuhi seluruh
+persamaan.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([x+y+z=6,2*x-y+z=3,x+2*y-z=2],[x,y,z])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         [[x = 1, y = 2, z = 3]]
+  
+\end{euleroutput}
+\eulersubheading{BAB VII. PERTIDAKSAMAAN LINEAR }
+\begin{eulercomment}
+Contoh 65. Selesaikan 3*x+2\textgreater{}11. Titik batas dicari dari persamaan
+3*x+2=11.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x+2=11,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textgreater{}3.
+
+Contoh 66. Selesaikan 5*x-4\textless{}16. Titik batas dicari dari persamaan 5*x-4=16.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x-4=16,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textless{}4.
+
+Contoh 67. Selesaikan -2*x+3\textgreater{}=7. Titik batas dicari dari persamaan -2*x+3=7.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(-2*x+3=7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textless{}=-2.
+
+Contoh 68. Selesaikan 2*(3*x-1)\textless{}=4*x+8. Titik batas dicari dari persamaan 2*(3*x-1)=4*x+8.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*(3*x-1)=4*x+8,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textless{}=5.
+
+Contoh 69. Selesaikan (x-1)/3\textgreater{}2. Titik batas dicari dari persamaan (x-1)/3=2.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((x-1)/3=2,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textgreater{}7.
+
+Contoh 70. Selesaikan 6*x-5\textgreater{}2*x+7. Titik batas dicari dari persamaan 6*x-5=2*x+7.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(6*x-5=2*x+7,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textgreater{}3.
+
+Contoh 71. Selesaikan -3*x+4\textless{}=13. Titik batas dicari dari persamaan -3*x+4=13.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(-3*x+4=13,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textgreater{}=-3.
+
+Contoh 72. Selesaikan 4*x+7\textgreater{}=2*x-5. Titik batas dicari dari persamaan 4*x+7=2*x-5.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x+7=2*x-5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Analisis tanda memberikan solusi x\textgreater{}=-6.
+
+\end{eulercomment}
+\eulersubheading{BAB VIII. PERTIDAKSAMAAN KUADRAT }
+\begin{eulercomment}
+Contoh 73. Selesaikan x\textasciicircum{}2-5*x+6\textgreater{}0. Cari akar batas dari x\textasciicircum{}2-5*x+6=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2-5*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: x\textless{}2 atau x\textgreater{}3.
+
+Contoh 74. Selesaikan x\textasciicircum{}2-5*x+6\textless{}=0. Cari akar batas dari x\textasciicircum{}2-5*x+6=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2-5*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: 2\textless{}=x\textless{}=3.
+
+Contoh 75. Selesaikan -x\textasciicircum{}2+4*x-3\textgreater{}0. Cari akar batas dari -x\textasciicircum{}2+4*x-3=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(-x^2+4*x-3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: 1\textless{}x\textless{}3.
+
+Contoh 76. Selesaikan 2*x\textasciicircum{}2-8*x+6\textless{}0. Cari akar batas dari 2*x\textasciicircum{}2-8*x+6=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x^2-8*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: 1\textless{}x\textless{}3.
+
+Contoh 77. Selesaikan x\textasciicircum{}2+2*x+5\textgreater{}0. Cari akar batas dari x\textasciicircum{}2+2*x+5=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2+2*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                       [x = - 2 I - 1, x = 2 I - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: semua bilangan real.
+
+Contoh 78. Selesaikan (x-4)\textasciicircum{}2\textgreater{}=0. Cari akar batas dari (x-4)\textasciicircum{}2=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve((x-4)^2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: semua bilangan real.
+
+Contoh 79. Selesaikan x\textasciicircum{}2-7*x+10\textgreater{}=0. Cari akar batas dari x\textasciicircum{}2-7*x+10=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2-7*x+10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 5, x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: x\textless{}=2 atau x\textgreater{}=5.
+
+Contoh 80. Selesaikan x\textasciicircum{}2+x-12\textless{}0. Cari akar batas dari x\textasciicircum{}2+x-12=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x^2+x-12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 3, x = - 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Gunakan arah parabola dan uji tanda interval. Solusi: -4\textless{}x\textless{}3.
+
+\end{eulercomment}
+\eulersubheading{BAB IX. PERTIDAKSAMAAN RASIONAL }
+\begin{eulercomment}
+Contoh 81. Selesaikan (x-2)/(x+1)\textgreater{}0. Titik kritis: x-2=0 dan x+1=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x-2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x+1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan titik penyebut nol yang tidak boleh diikutkan. Solusi: x\textless{}-1 atau x\textgreater{}2.
+
+Contoh 82. Selesaikan (x+3)/(x-4)\textless{}=0. Titik kritis: x+3=0 dan x-4=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x+3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 3]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x-4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan titik penyebut nol yang tidak boleh diikutkan. Solusi: -3\textless{}=x\textless{}4.
+
+Contoh 83. Selesaikan (x-1)\textasciicircum{}2/(x+2)\textgreater{}0. Titik kritis: x-1=0 dan x+2=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x-1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x+2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan titik penyebut nol yang tidak boleh diikutkan. Solusi: x\textgreater{}-2, x tidak sama
+dengan 1.
+
+Contoh 84. Selesaikan (x-4)/(x+2)\textless{}0. Titik kritis: x-4=0 dan x+2=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x-4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x+2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Perhatikan titik penyebut nol yang tidak boleh diikutkan. Solusi:
+-2\textless{}x\textless{}4.
+
+\end{eulercomment}
+\eulersubheading{BAB X. NILAI MUTLAK DAN AKAR }
+\begin{eulercomment}
+Contoh 85. Selesaikan \textbar{}x-2\textbar{}\textless{}3. Batas: x-2=-3 dan x-2=3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x-2=-3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x-2=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sertakan syarat domain. Solusi: -1\textless{}x\textless{}5.
+
+Contoh 86. Selesaikan \textbar{}x+1\textbar{}\textgreater{}=4. Batas: x+1=-4 dan x+1=4.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x+1=-4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 5]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x+1=4,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sertakan syarat domain. Solusi: x\textless{}=-5 atau x\textgreater{}=3.
+
+Contoh 87. Selesaikan \textbar{}2*x-1\textbar{}\textless{}=5. Batas: 2*x-1=-5 dan 2*x-1=5.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*x-1=-5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 2]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x-1=5,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sertakan syarat domain. Solusi: -2\textless{}=x\textless{}=3.
+
+Contoh 88. Selesaikan sqrt(x+2)\textless{}3. Batas: sqrt(x+2)=3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(x+2)=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sertakan syarat domain. Solusi: -2\textless{}=x\textless{}7.
+
+Contoh 89. Selesaikan sqrt(2*x-1)\textgreater{}=3. Batas: sqrt(2*x-1)=3.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(sqrt(2*x-1)=3,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Sertakan syarat domain. Solusi: x\textgreater{}=5.
+
+\end{eulercomment}
+\eulersubheading{BAB XI. PENERAPAN DAN LATIHAN }
+\begin{eulercomment}
+Contoh 90. Umur adik x tahun; kakak 4 tahun lebih tua; jumlah umur 30.
+Model: x+(x+4)=30.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x+(x+4)=30,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 13]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: x=13; kakak 17 tahun.
+
+Contoh 91. Lebar persegi panjang x, panjang x+3, keliling 30 cm. Model: 2*(x+x+3)=30.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(2*(x+x+3)=30,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: lebar 6 cm dan panjang 9 cm.
+
+Contoh 92. Dua buku dan pena berharga 19 ribu; satu buku dan pena 11 ribu. Model:
+[2*b+p=19,b+p=11].
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve([2*b+p=19,b+p=11],[b,p])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[b = 8, p = 3]]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: b=8 ribu dan p=3 ribu.
+
+Contoh 93. Tiket 25 ribu, anggaran 200 ribu, banyak tiket x. Model: 25*x=200.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(25*x=200,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 8]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: x\textless{}=8; paling banyak 8 tiket.
+
+Contoh 94. Tinggi h(t)=-5*t\textasciicircum{}2+20*t. Tentukan batas tinggi nol. Model: -5*t\textasciicircum{}2+20*t=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(-5*t^2+20*t=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    []
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: akar t=0 dan t=4; tinggi positif pada 0\textless{}t\textless{}4.
+
+Contoh 95. Luas persegi panjang 40; lebar x dan panjang x+3. Model: x*(x+3)=40.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(x*(x+3)=40,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = - 8, x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Interpretasi: x=5 diterima, x=-8 ditolak.
+
+LATIHAN MANDIRI Selesaikan.
+7*x-9=26
+4*(2*x+1)=3*x+18
+x\textasciicircum{}2-9*x+20=0
+2*x\textasciicircum{}2+x-6=0
+x\textasciicircum{}3-4*x\textasciicircum{}2-x+4=0
+(x+2)/(x-3)=2
+sqrt(3*x+1)=4
+6*x-5\textgreater{}2*x+7
+-3*x+4\textless{}=13
+x\textasciicircum{}2-7*x+10\textgreater{}=0
+(x-4)/(x+2)\textless{}0
+abs(2*x-1)\textless{}=5
+
+KESIMPULAN
+Persamaan linear diselesaikan dengan mengisolasi variabel; persamaan kuadrat dengan
+faktorisasi atau rumus kuadrat; dan polinom dengan pemfaktoran. Persamaan
+rasional/irasional membutuhkan pemeriksaan domain. Pertidaksamaan memerlukan analisis
+tanda interval dan bukan solve() langsung pada versi EMT ini. EMT membantu perhitungan,
+tetapi penjelasan manual tetap diperlukan. LEMBAR PENGAYAAN 1 Ulangi strategi: tentukan
+bentuk, cari titik kritis/akar, lakukan operasi setara, lalu periksa domain dan makna
+solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(3*x+1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       1
+                                [x = - -]
+                                       3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-4*x+3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-4*x+3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(2*x-1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      1
+                                 [x = -]
+                                      2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-2*x+1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-2*x+1=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 2 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(4*x+2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       1
+                                [x = - -]
+                                       2
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-5*x+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 4) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-5*x+4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 4]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(3*x-2=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      2
+                                 [x = -]
+                                      3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-4*x+4)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 2)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-4*x+4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 2]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 3 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(5*x+3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       3
+                                [x = - -]
+                                       5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-6*x+5)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 5) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-6*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 5]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(4*x-3=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      3
+                                 [x = -]
+                                      4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-6*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 3)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-6*x+9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 4 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(6*x+4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       2
+                                [x = - -]
+                                       3
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-7*x+6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 6) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-7*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 6, x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(5*x-4=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      4
+                                 [x = -]
+                                      5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-8*x+16)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 4)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-8*x+16=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 4]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 5 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(7*x+5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       5
+                                [x = - -]
+                                       7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-8*x+7)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 7) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-8*x+7=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 7]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(6*x-5=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      5
+                                 [x = -]
+                                      6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-10*x+25)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 5)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-10*x+25=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 6 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(8*x+6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       3
+                                [x = - -]
+                                       4
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-9*x+8)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 8) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-9*x+8=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 1, x = 8]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(7*x-6=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      6
+                                 [x = -]
+                                      7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-12*x+36)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 6)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-12*x+36=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 6]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 7 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(9*x+7=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       7
+                                [x = - -]
+                                       9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-10*x+9)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 9) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-10*x+9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 9, x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(8*x-7=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      7
+                                 [x = -]
+                                      8
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-14*x+49)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 7)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-14*x+49=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 7]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 8 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(10*x+8=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       4
+                                [x = - -]
+                                       5
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-11*x+10)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 10) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-11*x+10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 10, x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(9*x-8=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      8
+                                 [x = -]
+                                      9
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-16*x+64)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 8)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-16*x+64=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 8]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 9 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(11*x+9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       9
+                                [x = - --]
+                                       11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-12*x+11)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 11) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-12*x+11=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 1, x = 11]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(10*x-9=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      9
+                                 [x = --]
+                                      10
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-18*x+81)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                 (x - 9)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-18*x+81=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 9]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 10 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(12*x+10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       5
+                                [x = - -]
+                                       6
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-13*x+12)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 12) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-13*x+12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 12, x = 1]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(11*x-10=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      10
+                                 [x = --]
+                                      11
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-20*x+100)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                (x - 10)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-20*x+100=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 10]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 11 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(13*x+11=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       11
+                                [x = - --]
+                                       13
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-14*x+13)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 13) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-14*x+13=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 1, x = 13]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(12*x-11=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      11
+                                 [x = --]
+                                      12
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-22*x+121)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                (x - 11)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-22*x+121=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 11]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LEMBAR PENGAYAAN 12 Ulangi strategi: tentukan bentuk, cari titik kritis/akar, lakukan
+operasi setara, lalu periksa domain dan makna solusi.
+\end{eulercomment}
+\begin{eulerprompt}
+>:: solve(14*x+12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                       6
+                                [x = - -]
+                                       7
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-15*x+14)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 14) (x - 1)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-15*x+14=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [x = 1, x = 14]
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(13*x-12=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                      12
+                                 [x = --]
+                                      13
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: factor(x^2-24*x+144)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                        2
+                                (x - 12)
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>:: solve(x^2-24*x+144=0,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [x = 12]
+  
+\end{euleroutput}
+\begin{eulercomment}
+LATIHAN TAMBAHAN: PERSAMAAN LINEAR
+Soal tambahan 1: 3x-3=2x-8.
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(3*x-3=2*x-8,x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                [x = - 5]
+  
+\end{euleroutput}
+\begin{eulercomment}
+Soal tambahan 2: 4x-2=3x-6.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x-2=3*x-6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 3: 5x-1=4x-4.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(5*x-1=4*x-4,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 4: 6x+0=1x-10.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(6*x+0=1*x-10,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 5: 7x+1=2x-4.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(7*x+1=2*x-4,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 6: 8x+2=3x+2.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(8*x+2=3*x+2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=0 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 7: 2x+3=4x+1.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(2*x+3=4*x+1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 8: 3x+4=1x+8.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(3*x+4=1*x+8,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 9: 4x-4=2x+2.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x-4=2*x+2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 10: 5x-3=3x+5.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(5*x-3=3*x+5,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 11: 6x-2=4x+8.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(6*x-2=4*x+8,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 12: 7x-1=1x+35.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(7*x-1=1*x+35,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 13: 8x+0=2x-36.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(8*x+0=2*x-36,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 14: 2x+1=3x+6.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(2*x+1=3*x+6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 15: 3x+2=4x+6.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(3*x+2=4*x+6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 16: 4x+3=1x-6.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x+3=1*x-6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 17: 5x+4=2x-2.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(5*x+4=2*x-2,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 18: 6x-4=3x-7.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(6*x-4=3*x-7,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 19: 7x-3=4x-3.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(7*x-3=4*x-3,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=0 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 20: 8x-2=1x+5.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(8*x-2=1*x+5,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=1 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai penyelesaian: x=1.
+
+Soal tambahan 21: 2x-1=2x-1.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(2*x-1=2*x-1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it all}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai penyelesaian: x=2.
+
+Soal tambahan 22: 3x+0=3x+0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(3*x+0=3*x+0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it all}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Nilai penyelesaian: x=3.
+
+Soal tambahan 23: 4x+1=4x+1.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x+1=4*x+1,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+{\it all}
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 24: 5x+2=1x+22.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(5*x+2=1*x+22,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 25: 6x+3=2x+27.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(6*x+3=2*x+27,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 26: 7x+4=3x-20.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(7*x+4=3*x-20,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 27: 8x-4=4x-24.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(8*x-4=4*x-24,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-5 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 28: 2x-3=1x-7.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(2*x-3=1*x-7,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 29: 3x-2=2x-5.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(3*x-2=2*x-5,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal tambahan 30: 4x-1=3x-3.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x-1=3*x-3,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+LATIHAN TAMBAHAN:
+PERTIDAKSAMAAN
+Soal pertidaksamaan tambahan
+1: 4*x-7\textgreater{}9. Cari titik batas dengan persamaan: 4*x-7=9.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(4*x-7=9,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 2: 9-3*x\textless{}=0. Cari titik batas dengan persamaan: 9-3*x=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(9-3*x=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 3: 2*x+5\textless{}17. Cari titik batas dengan persamaan: 2*x+5=17.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(2*x+5=17,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 4: -5*x+10\textgreater{}0. Cari titik batas dengan persamaan: -5*x+10=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(-5*x+10=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 5: 3*(x-2)\textgreater{}=x+6. Cari titik batas dengan persamaan:
+3*(x-2)=x+6.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(3*(x-2)=x+6,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=6 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 6: x\textasciicircum{}2-4\textgreater{}0. Cari titik batas dengan persamaan: x\textasciicircum{}2-4=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x^2-4=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 , x=2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 7: x\textasciicircum{}2-9\textless{}=0. Cari titik batas dengan persamaan: x\textasciicircum{}2-9=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x^2-9=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 , x=3 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 8: x\textasciicircum{}2-2*x-8\textgreater{}0. Cari titik batas dengan persamaan:
+x\textasciicircum{}2-2*x-8=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x^2-2*x-8=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 , x=4 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 9: x\textasciicircum{}2+x-6\textless{}=0. Cari titik batas dengan persamaan: x\textasciicircum{}2+x-6=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x^2+x-6=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-3 , x=2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 10: (x-5)/(x+2)\textgreater{}0. Cari titik batas dengan persamaan: x-5=0
+dan x+2=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x-5=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=5 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(x+2=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-2 \right] 
+\]
+\end{eulerformula}
+\begin{eulercomment}
+Soal pertidaksamaan tambahan 11: (x+1)/(x-3)\textless{}=0. Cari titik batas dengan persamaan: x+1=0
+dan x-3=0.
+\end{eulercomment}
+\begin{eulerprompt}
+>$solve(x+1=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=-1 \right] 
+\]
+\end{eulerformula}
+\begin{eulerprompt}
+>$solve(x-3=0,x)
+\end{eulerprompt}
+\begin{eulerformula}
+\[
+\left[ x=3 \right] 
+\]
+\end{eulerformula}
+\end{eulernotebook}
+\end{document}
